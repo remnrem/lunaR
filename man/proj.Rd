@@ -37,7 +37,7 @@ processes, returning a \link{ProcResult} with R tables and per-record metadata.
 \item \code{strata()}, \code{table(cmd, strata = "BL")}, \code{variables(cmd, strata)},
 \code{empty_result_set()}: the most recent in-memory results (from \code{proc()}, \code{procn()} or
 \code{import_db()}). \code{strata} may be \code{"CH_F"} or \code{c("F", "CH")}.
-\item \code{import_db(f, s = NULL)}: load a \code{luna -o} database (optionally only
+\item \code{import_db(f, s = NULL)}: load a Luna results database: DuckDB (\code{luna -o}, \code{procn(out_db = )}) or older SQLite (optionally only
 IDs \code{s}); returns the IDs read, with tables available via \code{table()}.
 \item \code{desc()}, \code{commands()}.
 }

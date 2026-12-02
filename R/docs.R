@@ -30,7 +30,7 @@
 #' * `strata()`, `table(cmd, strata = "BL")`, `variables(cmd, strata)`,
 #'   `empty_result_set()`: the most recent in-memory results (from `proc()`, `procn()` or
 #'   `import_db()`). `strata` may be `"CH_F"` or `c("F", "CH")`.
-#' * `import_db(f, s = NULL)`: load a `luna -o` database (optionally only
+#' * `import_db(f, s = NULL)`: load a Luna results database: DuckDB (`luna -o`, `procn(out_db = )`) or older SQLite (optionally only
 #'   IDs `s`); returns the IDs read, with tables available via `table()`.
 #' * `desc()`, `commands()`.
 #'
