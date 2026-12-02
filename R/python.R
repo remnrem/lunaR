@@ -4,8 +4,8 @@
 # lunapi releases and Python versions this package supports.  The upper
 # bounds keep reticulate from choosing a Python for which lunapi has no
 # wheel (lunapi ships no source distribution).
-.lunapi_requirement <- "lunapi>=1.8.0,<2"
-.lunapi_min_version <- "1.8.0"
+.lunapi_requirement <- "lunapi>=1.9.0,<2"
+.lunapi_min_version <- "1.9.0"
 .python_requirement <- ">=3.9,<3.15"
 
 .auto_install <- function() {

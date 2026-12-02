@@ -7,6 +7,10 @@
 * README: the example now runs on the Luna tutorial data (channels `EEG`
   and `EEG_sec`), installs with pak, and links to the /R/epeat tutorial.
 
+# luna 1.9.0
+
+* Requires lunapi 1.9.0 or later.
+
 # luna 1.8.0
 
 * Added `p$procn()` and `p$proc_parallel()`: lunapi worker processes with
