@@ -9,7 +9,14 @@
 
 # luna 1.9.0
 
-* Requires lunapi 1.9.0 or later.
+* Requires lunapi 1.9.0 or later, which uses the new typed DuckDB result
+  format.
+* `p$procn(out_db = )` and `p$proc_parallel(out_db = )` now write typed DuckDB
+  result databases, one per worker (`prefix-1.db`, `prefix-2.db`, ...).
+* `p$import_db()` reads DuckDB result databases as well as older SQLite
+  ones; the format is detected from the file, not its name.
+* Luna's `-o` now writes DuckDB by default too (`luna -o out.db --sqlite`
+  keeps the older SQLite format), so `import_db()` reads either.
 
 # luna 1.8.0
 
