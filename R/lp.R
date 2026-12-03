@@ -84,8 +84,9 @@ print.luna_module <- function(x, ...) {
 lp$proj <- function(verbose = TRUE) {
   .luna_init()
   if (is.null(.luna$proj)) .luna$proj <- Proj$new(.luna$eng)
-  if (isTRUE(verbose)) message("initiated lunapi ", .luna$version, ", luna ",
-                               trimws(sub("\\(.*", "", .py(.luna$lp$lunapi0$version()))))
+  if (isTRUE(verbose)) message("initiated lunapi v", .luna$version, ", luna ",
+                               trimws(sub("\\(.*", "", .py(.luna$lp$lunapi0$version()))),
+                               ", lunaR v", utils::packageVersion("luna"))
   .luna$proj$silence(FALSE)
   .luna$proj
 }
