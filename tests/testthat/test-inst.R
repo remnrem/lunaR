@@ -96,6 +96,11 @@ test_that("epochs, masks, stages, segments and freezes", {
   expect_equal(nrow(i$epochs()), 4)
   i$empty_freezer()
   expect_equal(nrow(i$segments()), 1)
+  i$mask("ifnot=R")                                   # no REM: nothing left
+  expect_equal(names(i$epochs()), names(e))
+  expect_equal(nrow(i$epochs()), 0)
+  expect_true(is.data.frame(i$stages()))
+  expect_equal(nrow(i$stages()), 0)
 })
 
 test_that("time conversions return time-points without overflow", {

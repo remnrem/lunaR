@@ -16,6 +16,14 @@
   expr
 }
 
+# zero-row results of epochs() and stages(), e.g. after a mask keeps no epochs
+.empty_epochs <- data.frame(E = integer(), E1 = integer(), LABEL = character(),
+                            HMS = character(), START = numeric(), STOP = numeric(),
+                            DUR = numeric())
+.empty_stages <- data.frame(ID = character(), E = integer(), CLOCK_TIME = character(),
+                            MINS = numeric(), OSTAGE = character(), STAGE = character(),
+                            STAGE_N = integer(), START_SEC = numeric())
+
 .chk_chs <- function(edf, chs, what = "channel") {
   chs <- as.character(chs)
   have <- as.character(.py(edf$channels()))
@@ -168,8 +176,9 @@ Inst <- R6::R6Class("inst",
     epoch = function(f = "") invisible(self$eval(paste("EPOCH", f))),
     epochs = function() {
       self$eval("EPOCH table")
-      d <- self$table("EPOCH", "E")
-      d[, intersect(c("E", "E1", "LABEL", "HMS", "START", "STOP", "DUR"), names(d)), drop = FALSE]
+      # with no unmasked epochs Luna skips EPOCH: return zero rows, as stages() does
+      d <- tryCatch(self$table("EPOCH", "E"), luna_no_table = function(e) .empty_epochs)
+      d[, intersect(names(.empty_epochs), names(d)), drop = FALSE]
     },
     mask = function(f = NULL) {
       if (is.null(f)) return(invisible(NULL))
@@ -188,7 +197,7 @@ Inst <- R6::R6Class("inst",
     empty_freezer = function() invisible(self$eval("CLEAN-FREEZER")),
     stages = function() {
       r <- self$silent_proc("STAGE")
-      r$get("STAGE: E")
+      r$get("STAGE: E", default = .empty_stages)
     },
 
     # --- time and intervals ----------------------------------------------

@@ -58,7 +58,7 @@
 #'
 #' @section Usage:
 #' ```r
-#' r <- i$proc("PSD sig=C3 spectrum")
+#' r <- i$proc("PSD sig=EEG spectrum")
 #' r$keys()                   # "PSD: CH", "PSD: CH_F", ...
 #' r[["PSD: CH_F"]]           # a data frame, as r['PSD: CH_F'] in Python
 #' r$table("PSD", "CH_F")     # the same; strata may also be c("F", "CH")

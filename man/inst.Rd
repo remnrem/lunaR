@@ -33,7 +33,8 @@ output (Command, Strata). Character vectors are run in sequence.
 \code{empty_result_set()}. Asking for a table that does not exist is an
 error naming the tables that do (lunapi returns an empty table).
 \item \code{epoch(f = "")}, \code{epochs()}, \code{mask(f)}, \code{segments()}, \code{stages()},
-\code{freeze(f)}, \code{thaw(f, remove = FALSE)}, \code{empty_freezer()}.
+\code{freeze(f)}, \code{thaw(f, remove = FALSE)}, \code{empty_freezer()}. If masks
+leave no epochs, \code{epochs()} and \code{stages()} return zero-row data frames.
 \item \code{var(key, value)} / \code{vars()}, \code{clear_vars(keys = NULL)},
 \code{refresh_channel_vars()}: individual-level variables.
 }

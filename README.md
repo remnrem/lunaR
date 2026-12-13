@@ -10,9 +10,17 @@ ships inside the lunapi wheel, which reticulate installs into an isolated
 environment the first time you use luna.
 
 ```r
-# install.packages("remotes")
-remotes::install_github("remnrem/lunaR")
+install.packages("pak")
+pak::pak("remnrem/lunaR")            # latest
+pak::pak("remnrem/lunaR@v1.9.0")     # or a fixed release
 ```
+
+`remotes::install_github("remnrem/lunaR")` also works.
+
+New to luna? The [/R/epeat tutorial](https://zzz-luna.org/luna/tut/tut4/)
+walks through a full analysis of the Luna
+[tutorial data](https://zzz-luna.org/luna/download/data/), and the
+[R overview](https://zzz-luna.org/luna/ext/R/) summarizes the workflow.
 
 ## Same API as lunapi
 
@@ -23,16 +31,18 @@ Translating Python is mechanical: `.` becomes `$`, `True`/`None` become
 ```r
 library(luna)
 
+# run from the extracted tutorial folder (s.lst, edfs/, annots/);
+# its EEG channels are EEG and EEG_sec: see i$chs() for any recording
 p <- lp$proj()                        # p = lp.proj()
 p$sample_list("s.lst")                # p.sample_list('s.lst')
 i <- p$inst(1)                        # i = p.inst(1)
 
-i$eval("EPOCH & MASK ifnot=N2 & RE & PSD sig=C3 spectrum")
+i$eval("EPOCH & MASK ifnot=N2 & RE & PSD sig=EEG spectrum")
 i$strata()
 psd <- i$table("PSD", "CH_F")         # a typed R data frame
 
-d <- i$data(c("C3", "C4"), annots = "arousal", time = TRUE)
-i$insert_signal("X", 2 * d$C3, 128)
+d <- i$data(c("EEG", "EEG_sec"), annots = "Arousal", time = TRUE)
+i$insert_signal("X", 2 * d$EEG, 125)
 
 r <- p$proc("HEADERS & STAGE")        # whole sample list -> ProcResult
 r[["HEADERS: CH"]]
@@ -41,7 +51,7 @@ r$table("STAGE", "E")
 r <- p$procn("PSD sig=EEG spectrum", workers = 4)  # parallel sample-list processing
 r$table("PSD", "CH_F")
 
-i$hypno(); i$psd("C3"); lp$topo_heat(chs, z)
+i$hypno(); i$psd("EEG")
 ```
 
 See `?lp`, `?proj`, `?inst` and `?ProcResult` for every method. Luna

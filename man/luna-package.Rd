@@ -10,8 +10,8 @@ An R mirror of the \href{https://pypi.org/project/lunapi/}{lunapi} Python
 API, implemented in pure R through
 \link[reticulate:reticulate]{reticulate}. The package exports one object,
 \link{lp}, which plays the role of \verb{import lunapi as lp}: Python code such as
-\verb{p = lp.proj(); i = p.inst(1); i.eval("PSD sig=C3"); i.table("PSD", "CH")}
-becomes \verb{p <- lp$proj(); i <- p$inst(1); i$eval("PSD sig=C3"); i$table("PSD", "CH")}.
+\verb{p = lp.proj(); i = p.inst(1); i.eval("PSD sig=EEG"); i.table("PSD", "CH")}
+becomes \verb{p <- lp$proj(); i <- p$inst(1); i$eval("PSD sig=EEG"); i$table("PSD", "CH")}.
 }
 \details{
 No compiler or system libraries are needed: the Luna engine ships inside

@@ -106,7 +106,8 @@ NULL
 #'   `empty_result_set()`. Asking for a table that does not exist is an
 #'   error naming the tables that do (lunapi returns an empty table).
 #' * `epoch(f = "")`, `epochs()`, `mask(f)`, `segments()`, `stages()`,
-#'   `freeze(f)`, `thaw(f, remove = FALSE)`, `empty_freezer()`.
+#'   `freeze(f)`, `thaw(f, remove = FALSE)`, `empty_freezer()`. If masks
+#'   leave no epochs, `epochs()` and `stages()` return zero-row data frames.
 #' * `var(key, value)` / `vars()`, `clear_vars(keys = NULL)`,
 #'   `refresh_channel_vars()`: individual-level variables.
 #'

@@ -4,8 +4,8 @@
 #' API, implemented in pure R through
 #' [reticulate][reticulate::reticulate]. The package exports one object,
 #' [lp], which plays the role of `import lunapi as lp`: Python code such as
-#' `p = lp.proj(); i = p.inst(1); i.eval("PSD sig=C3"); i.table("PSD", "CH")`
-#' becomes `p <- lp$proj(); i <- p$inst(1); i$eval("PSD sig=C3");
+#' `p = lp.proj(); i = p.inst(1); i.eval("PSD sig=EEG"); i.table("PSD", "CH")`
+#' becomes `p <- lp$proj(); i <- p$inst(1); i$eval("PSD sig=EEG");
 #' i$table("PSD", "CH")`.
 #'
 #' No compiler or system libraries are needed: the Luna engine ships inside

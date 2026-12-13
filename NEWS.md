@@ -1,3 +1,12 @@
+# luna (development version)
+
+* `i$epochs()` and `i$stages()` now both return a zero-row data frame, with
+  their usual columns, when masks leave no epochs (e.g. `MASK ifnot=R & RE`
+  on a recording without REM). Previously `stages()` returned `NULL` and
+  `epochs()` raised a "no output tables" error.
+* README: the example now runs on the Luna tutorial data (channels `EEG`
+  and `EEG_sec`), installs with pak, and links to the /R/epeat tutorial.
+
 # luna 1.8.0
 
 * Added `p$procn()` and `p$proc_parallel()`: lunapi worker processes with
