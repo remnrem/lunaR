@@ -50,6 +50,19 @@
 #'   sz = 70, colormap = "bwr", title = "", rimcolor = "black", lab = "dB")`
 #' * `lp$default_xy()`, `lp$stgcol(ss)`, `lp$stgn(ss)`
 #'
+#' R-only helpers (replacing the pre-1.8 `lturbo()`, `outliers()`,
+#' `lheatmap()` and `ltopo.xy()`):
+#' * `lp$turbo(n = 100)`: the turbo colour palette.
+#' * `lp$outliers(x, m, sdev, t = 3, inc = NULL)`: `x` with values more than
+#'   `t` SDs from the mean (and any with `inc = FALSE`) set to `NA`.
+#' * `lp$heatmap(x, y, z, col = lp$turbo(100), main = "", zlim, win, xlines,
+#'   ylines)`: a grid of `z` by `x` (columns) and `y` (rows), e.g. epoch by channel.
+#' * `lp$topo_xy(chs, x, y, z = NULL, zlim, f, ysymm = FALSE, sz = 0.08,
+#'   col = "black", lwd = 0.5, xline, yline, pch = NA, cex = 1, ylim,
+#'   xlab, ylab, title = "", topo = NULL)`: a small x-y plot per channel,
+#'   placed by scalp position; with `z` and `pch`, points are coloured by `z`
+#'   using a 100-colour `col`.
+#'
 #' @section Everything else:
 #' `lp$py` is the lunapi Python module itself (via reticulate), for parts
 #' not wrapped here, such as `moonbeam`, `destrat` or

@@ -197,3 +197,105 @@ lp$topo_heat <- function(chs, z, ths = NULL, th = 0.05, topo = NULL, lmts = NULL
   graphics::text(0.34, -0.48, lab, cex = 0.8)
   invisible(NULL)
 }
+
+# ---------------------------------------------------------------------------
+# R-only plotting helpers, ported from the pre-1.8 'luna' package:
+#   lturbo() -> lp$turbo(), outliers() -> lp$outliers(),
+#   lheatmap() -> lp$heatmap(), ltopo.xy() -> lp$topo_xy()
+# ---------------------------------------------------------------------------
+
+lp$turbo <- function(n = 100) .turbo(n)
+
+lp$outliers <- function(x, m = NULL, sdev = NULL, t = 3, inc = NULL) {
+  x <- as.numeric(x)
+  if (is.null(inc)) inc <- rep(TRUE, length(x))
+  if (length(inc) != length(x)) .luna_abort("inc and x must have the same length")
+  if (is.null(m)) m <- mean(x[inc], na.rm = TRUE)
+  if (is.null(sdev)) sdev <- stats::sd(x[inc], na.rm = TRUE)
+  x[!inc | x < m - t * sdev | x > m + t * sdev] <- NA
+  x
+}
+
+lp$heatmap <- function(x, y, z, col = lp$turbo(100), main = "", zlim = NULL,
+                       win = NULL, xlines = NULL, ylines = NULL, useRaster = TRUE) {
+  if (length(x) != length(z) || length(y) != length(z))
+    .luna_abort("x, y and z must have the same length")
+  if (length(z) == 0L) .luna_abort("no data to plot")
+  z <- .winsorize(as.numeric(z), win)
+  if (is.null(zlim)) zlim <- range(z, na.rm = TRUE)
+  ux <- sort(unique(x)); uy <- sort(unique(y))
+  # x-by-y grid (cells without data stay NA); drawn on the unit square
+  m <- tapply(z, list(factor(x, levels = ux), factor(y, levels = uy)), mean)
+  graphics::image(m, col = col, xaxt = "n", yaxt = "n", main = main,
+                  zlim = zlim, useRaster = useRaster)
+  unit <- function(v, u) if (is.numeric(u) && length(u) > 1L) (v - min(u)) / diff(range(u)) else NULL
+  if (!is.null(xlines)) graphics::abline(v = unit(xlines, ux))
+  if (!is.null(ylines)) graphics::abline(h = unit(ylines, uy))
+  invisible(NULL)
+}
+
+.remap_chs <- function(chs) {
+  chs <- toupper(as.character(chs))
+  chs[chs == "T3"] <- "T7"; chs[chs == "T4"] <- "T8"
+  chs[chs == "T5"] <- "P7"; chs[chs == "T6"] <- "P8"
+  chs
+}
+
+lp$topo_xy <- function(chs, x, y, z = NULL, zlim = NULL, f = NULL, ysymm = FALSE,
+                       sz = 0.08, col = "black", lwd = 0.5, xline = numeric(),
+                       yline = numeric(), pch = NA, cex = 1, ylim = NULL,
+                       xlab = "Frequency (Hz)", ylab = "log(power)", title = "",
+                       topo = NULL) {
+  n <- length(x)
+  if (length(chs) != n || length(y) != n) .luna_abort("chs, x and y must have the same length")
+  if (is.null(topo)) topo <- lp$default_xy()
+  topo$CH <- toupper(topo$CH)
+  label <- as.character(chs)
+  key <- .remap_chs(chs)
+  keep <- key %in% topo$CH
+  if (!is.null(f)) keep <- keep & as.logical(f)
+  if (!is.null(z)) {
+    if (length(z) != n) .luna_abort("z must have the same length as x and y")
+    if (is.na(pch)) .luna_abort("z (colour depth) requires points: set pch")
+    if (length(col) != 100L) .luna_abort("z requires col to be a 100-colour palette, e.g. lp$turbo(100)")
+    zz <- as.numeric(z)
+    if (is.null(zlim)) zlim <- range(zz[keep], na.rm = TRUE)
+    s <- if (diff(zlim) > 0) (zz - zlim[1]) / diff(zlim) else rep(0.5, n)
+    col <- col[1L + round(99 * pmin(pmax(s, 0), 1))]
+  } else {
+    col <- rep(col, length.out = n)
+  }
+  key <- key[keep]; label <- label[keep]; x <- x[keep]; y <- y[keep]; col <- col[keep]
+  if (!length(x)) .luna_abort("no matching channels")
+  rx <- range(x, na.rm = TRUE)
+  ry <- if (is.null(ylim)) range(y, na.rm = TRUE) else ylim
+  if (ysymm) ry <- c(-1, 1) * max(abs(ry))
+  sc <- function(v, r) if (diff(r) > 0) (v - r[1]) / diff(r) else rep(0.5, length(v))
+  graphics::plot(c(0, 1), c(0, 1), type = "n", axes = FALSE, xlab = "", ylab = "")
+  graphics::rect(0, 0, 1, 1)
+  if (nzchar(title)) graphics::text(0.025, 0.05, title, cex = 0.8, pos = 4)
+  # scale key (bottom right)
+  lx <- 0.88; ly <- 0.08
+  graphics::lines(c(lx, lx + sz), c(ly, ly)); graphics::lines(c(lx, lx), c(ly, ly + sz))
+  graphics::text(lx, ly, signif(ry[1], 2), cex = 0.5, pos = 2)
+  graphics::text(lx, ly + sz, signif(ry[2], 2), cex = 0.5, pos = 2)
+  graphics::text(lx, ly, signif(rx[1], 2), cex = 0.5, pos = 1)
+  graphics::text(lx + sz, ly, signif(rx[2], 2), cex = 0.5, pos = 1)
+  graphics::text(lx + sz / 2, ly - 0.05, xlab, cex = 0.5)
+  graphics::text(lx - 0.05, ly + sz / 2, ylab, cex = 0.5)
+  for (ch in unique(key)) {
+    t <- topo[topo$CH == ch, ][1, ]
+    x0 <- t$X + 0.5 - sz / 2; y0 <- t$Y + 0.5 - sz / 2
+    graphics::lines(c(x0, x0 + sz), c(y0, y0), col = "gray")
+    graphics::lines(c(x0, x0), c(y0, y0 + sz), col = "gray")
+    for (xl in xline) graphics::lines(rep(x0 + sz * sc(xl, rx), 2), c(y0, y0 + sz), col = "gray", lwd = 0.5)
+    for (yl in yline) graphics::lines(c(x0, x0 + sz), rep(y0 + sz * sc(yl, ry), 2), col = "gray", lwd = 0.5)
+    s <- key == ch
+    px <- x0 + sz * sc(x[s], rx); py <- y0 + sz * sc(y[s], ry)
+    if (!is.na(pch)) graphics::points(px, py, pch = pch, cex = cex, col = col[s])
+    else graphics::lines(px[order(x[s])], py[order(x[s])], lwd = lwd, col = col[s][1])
+    graphics::text(x0 + 0.8 * sz, y0 + 0.9 * sz, label[s][1], cex = 0.5,
+                   col = if (identical(col[s][1], "black")) "blue" else "black")
+  }
+  invisible(NULL)
+}

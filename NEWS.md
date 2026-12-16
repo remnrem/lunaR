@@ -6,6 +6,11 @@
   `epochs()` raised a "no output tables" error.
 * README: the example now runs on the Luna tutorial data (channels `EEG`
   and `EEG_sec`), installs with pak, and links to the /R/epeat tutorial.
+* New R-only plotting helpers, ported from the pre-1.8 package:
+  `lp$turbo()` (was `lturbo()`), `lp$outliers()` (was `outliers()` and
+  `outliers.inc()`), `lp$heatmap()` (was `lheatmap()`) and `lp$topo_xy()`
+  (was `ltopo.xy()`). `lp$heatmap()` no longer requires a complete grid;
+  missing cells are left blank.
 
 # luna 1.9.0
 

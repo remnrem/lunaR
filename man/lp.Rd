@@ -69,6 +69,18 @@ Drawn with base R graphics on the current device. lunapi's \code{xsize}/
 \item \code{lp$topo_heat(chs, z, ths = NULL, th = 0.05, topo = NULL, lmts = NULL, sz = 70, colormap = "bwr", title = "", rimcolor = "black", lab = "dB")}
 \item \code{lp$default_xy()}, \code{lp$stgcol(ss)}, \code{lp$stgn(ss)}
 }
+
+R-only helpers (replacing the pre-1.8 \code{lturbo()}, \code{outliers()},
+\code{lheatmap()} and \code{ltopo.xy()}):
+\itemize{
+\item \code{lp$turbo(n = 100)}: the turbo colour palette.
+\item \code{lp$outliers(x, m, sdev, t = 3, inc = NULL)}: \code{x} with values more than
+\code{t} SDs from the mean (and any with \code{inc = FALSE}) set to \code{NA}.
+\item \code{lp$heatmap(x, y, z, col = lp$turbo(100), main = "", zlim, win, xlines, ylines)}: a grid of \code{z} by \code{x} (columns) and \code{y} (rows), e.g. epoch by channel.
+\item \code{lp$topo_xy(chs, x, y, z = NULL, zlim, f, ysymm = FALSE, sz = 0.08, col = "black", lwd = 0.5, xline, yline, pch = NA, cex = 1, ylim, xlab, ylab, title = "", topo = NULL)}: a small x-y plot per channel,
+placed by scalp position; with \code{z} and \code{pch}, points are coloured by \code{z}
+using a 100-colour \code{col}.
+}
 }
 
 \section{Everything else}{
